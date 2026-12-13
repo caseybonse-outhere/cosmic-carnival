@@ -1,0 +1,16 @@
+~ dee_and_rook
+Rook: Carnival tickets sold out online in like four minutes.
+Dee: Try the record shop behind Suds. Wax and Bass. Juno holds some back for locals.
+Rook: You're not a local.
+Dee: Juno doesn't know that.
+do Story.set_flag("knows_record_store")
+do Story.set_flag("heard_dee_rook")
+=> END
+
+~ dee_start
+Dee: Oh hey, you're Marta's dish hero. Can't talk, we're plotting.
+=> END
+
+~ rook_start
+Rook: Shh. Grown-up business. Carnival business.
+=> END

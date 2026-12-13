@@ -1,0 +1,40 @@
+~ juno_start
+if Story.flag("knows_record_store") and not Story.flag("juno_met")
+	Juno: Dee sent you? Yeah, fine. We're the outlet.
+	do Story.add_trust("juno", 1)
+elif Story.flag("juno_met")
+	Juno: Back again. What's up?
+else
+	Juno: Hey. Records on the left, tapes on the right.
+do Story.set_flag("juno_met")
+=> juno_menu
+
+~ juno_menu
+- I'm here for the Carnival. [if not Story.has_ticket and not Story.flag("juno_quoted") /]
+	if Story.get_trust("juno") >= 1
+		Juno: Forty cash. And you didn't get it from me.
+		do Story.set_flag("juno_quoted")
+	else
+		Juno: Carnival? Never heard of it. Browse if you want.
+	=> juno_menu
+- Buy a ticket ($40) [if Story.flag("juno_quoted") and not Story.has_ticket /]
+	if Money.can_afford(40)
+		do Money.spend(40, "Carnival ticket")
+		set Story.has_ticket = true
+		Juno: Pleasure doing business. Don't lose it.
+	else
+		Juno: You're short. Come back with forty.
+	=> juno_menu
+- Talk music [if not Story.flag("juno_music") /]
+	do Story.set_flag("juno_music")
+	Juno: Okay, quiz. The one playing right now. What tempo is it rolling at?
+	- About 174
+		Juno: Correct. You actually listen.
+		do Story.add_trust("juno", 1)
+	- About 128
+		Juno: That's a house tempo. No.
+	- About 90
+		Juno: You're thinking hip-hop. Nope.
+	=> juno_menu
+- See you later.
+	=> END

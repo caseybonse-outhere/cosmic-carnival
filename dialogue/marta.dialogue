@@ -1,0 +1,33 @@
+~ marta_start
+if Routine.is_fired
+	Marta: I'm sorry, honey. I can't keep you on after all those missed shifts.
+	Marta: You can still have a coffee, though. On the house.
+	=> marta_menu
+if not Story.flag("marta_met")
+	do Story.set_flag("marta_met")
+	Marta: There you are! Coffee's on, dishes are already stacking up.
+	Marta: Did you see the posters? Some big Carnival in the city. Every kid in town is losing their mind.
+else
+	Marta: Back again, sweetheart?
+=> marta_menu
+
+~ marta_menu
+- I'm here for my shift. [if Routine.can_clock_in() /]
+	Marta: Apron's on the hook. Go get 'em.
+	do Routine.clock_in()
+	=> END
+- When's my next shift?
+	Marta: {{Routine.status_text()}}
+	=> marta_menu
+- Heard anything about the Carnival? [if not Story.flag("marta_gossip") /]
+	do Story.set_flag("marta_gossip")
+	Marta: Only that it sold out before I finished my coffee.
+	Marta: Dee and Rook sit by the window every morning. Those two know everything about everything.
+	=> marta_menu
+- Can I buy a treat for Biscuit? ($2) [if not Story.flag("has_treat") and Money.can_afford(2) /]
+	do Money.spend(2, "Cat treat")
+	do Story.set_flag("has_treat")
+	Marta: That cat eats better than I do.
+	=> marta_menu
+- See you later.
+	=> END

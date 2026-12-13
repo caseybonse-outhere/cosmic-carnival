@@ -1,0 +1,15 @@
+~ biscuit_start
+Biscuit stretches in the sun and looks up at you.
+- Pet Biscuit. [if not Story.done_today("pet_biscuit") /]
+	do Story.mark_today("pet_biscuit")
+	do Karma.change(2, "Petted Biscuit")
+	Biscuit purrs like a tiny motor.
+- Give Biscuit the treat. [if Story.flag("has_treat") /]
+	do Story.clear_flag("has_treat")
+	do Karma.change(4, "Fed Biscuit")
+	Biscuit inhales the treat and follows you a few steps.
+- Shoo the cat away.
+	do Karma.change(-3, "Shooed Biscuit")
+	Biscuit gives you a look and stalks off.
+- Leave Biscuit alone.
+=> END

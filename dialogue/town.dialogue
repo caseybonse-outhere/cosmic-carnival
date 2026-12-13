@@ -1,0 +1,20 @@
+~ poster
+COSMIC CARNIVAL. One night only, seven days from now, in the big city.
+Online tickets: SOLD OUT.
+do Story.set_flag("saw_poster")
+=> END
+
+~ wallet
+A wallet on the sidewalk. Fifteen dollars inside, and an ID for someone named Ray.
+- Take it to Gus. Suds runs the lost and found.
+	do Story.set_flag("wallet_done")
+	do Story.add_trust("gus", 1)
+	do Karma.change(6, "Returned a wallet")
+	You drop it off with Gus. He says Ray will be glad.
+- Keep the cash and toss the wallet.
+	do Story.set_flag("wallet_done")
+	do Money.earn(15, "Found cash")
+	do Karma.change(-8, "Kept a stranger's cash")
+	Fifteen dollars richer. Nobody saw. Probably.
+- Leave it where it is.
+=> END

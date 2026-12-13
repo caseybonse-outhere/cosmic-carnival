@@ -1,0 +1,28 @@
+~ hale_start
+if not Story.flag("hale_met")
+	do Story.set_flag("hale_met")
+	Officer Hale: Morning. You're the kid who works at Marta's, right?
+	Officer Hale: Quick question. People keep whispering about some party in a few days. Know anything about it?
+	- There's a festival coming. I'm trying to get tickets.
+		do Story.record_hale_answer("honest")
+		do Story.tip_off_hale()
+		Officer Hale: Tickets, huh. Thanks for being straight with me. I'll be keeping an ear out.
+	- I've seen the posters. That's all I know.
+		do Story.record_hale_answer("honest")
+		Officer Hale: Fair enough. Posters don't tell me much either.
+	- I don't know. I'm not sure what you mean.
+		do Story.record_hale_answer("omission")
+		Officer Hale: Mm-hm. Well, if you hear anything.
+	- Party? Never heard of it.
+		do Story.record_hale_answer("lie")
+		Officer Hale: Funny. Seems like everyone's heard of it but you.
+	=> END
+Officer Hale: Keep your nose clean.
+=> hale_menu
+
+~ hale_menu
+- Nice day for a patrol.
+	Officer Hale: Every day's a nice day when nothing happens.
+	=> END
+- Have a good one, officer.
+	=> END

@@ -1,0 +1,22 @@
+~ gus_start
+if not Story.flag("gus_met")
+	do Story.set_flag("gus_met")
+	Gus: Washers are down for renovation. Don't ask me when they'll be back.
+else
+	Gus: Need something?
+=> gus_menu
+
+~ gus_menu
+- Need a hand with anything? [if not Story.done_today("gus_help") /]
+	Gus: Detergent delivery's sitting out back. Twelve bucks if you haul it all in. Takes about an hour.
+	- I'm on it.
+		do Story.mark_today("gus_help")
+		do Clock.advance(1.0)
+		do Money.earn(12, "Hauled detergent")
+		do Karma.change(1, "Helped Gus")
+		Gus: Good back on you.
+	- Not right now.
+		Gus: It'll be there.
+	=> gus_menu
+- See you, Gus.
+	=> END
