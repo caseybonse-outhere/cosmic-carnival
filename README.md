@@ -11,7 +11,7 @@ This is the **first playable slice**: one day (and beyond) as the restaurant wor
 - The clock: 1 in-game hour = 1 real minute, so a day is 24 minutes. The phone is the only clock
 - The worker's routine: breakfast (7 to 10 AM) and dinner (5 to 8 PM) shifts at Bean There. Miss 3 and Marta fires you
 - The dishes mini game: wet the plate, pump soap, scrub with a back-and-forth drag, then rinse. Murky sink water makes spotty plates (smaller tips), so change it now and then
-- Side jobs, each a mini game that takes an in-game hour: folding laundry at Suds for Gus (swipe), shelving books at the library for Iris (tap the right shelf)
+- Side jobs, each a mini game that takes an in-game hour: folding laundry at Suds for Gus (swipe), shelving books at the library for Iris (drag each book from the returns cart onto the right shelf)
 - Early side quests: Pip's lost record crate (return it, or sell it to Juno), and Iris's three overdue books (Marta, Gus and Officer Hale)
 - Townspeople on daily schedules: Marta, Juno, Officer Hale, Gus, Tank, Pip, Iris, Dee, Rook and Biscuit the cat
 - Karma (hidden) that changes with your choices, including how you answer Officer Hale
@@ -41,7 +41,7 @@ This is the **first playable slice**: one day (and beyond) as the restaurant wor
 | Phone | P or Tab | PHONE button |
 | Dishes: soap / rinse / change water | 1 / 2 (or Space) / 3, drag to scrub | Buttons, drag to scrub |
 | Folding | Arrow keys or WASD | Swipe |
-| Shelving | 1 to 5 | Tap a shelf |
+| Shelving | Drag with the mouse, or 1 to 5 | Drag the top book to a shelf |
 | Debug overlay (karma, flags) | F3 | |
 | Skip ahead 1 hour (test builds) | F4 | |
 

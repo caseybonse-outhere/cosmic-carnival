@@ -68,7 +68,7 @@ func _run() -> void:
 	root.add_child(shelf)
 	await process_frame
 	var s_ok := true
-	var names := ["Achebe", "Gaiman", "Le Guin", "Pratchett", "Zafón"]
+	var names := ["Achebe", "Gaiman", "Le Guin", "Pratchett", "Zafon"]
 	for a in names:
 		shelf.author = a
 		s_ok = s_ok and shelf.correct_shelf() == names.find(a)
@@ -76,6 +76,26 @@ func _run() -> void:
 	s_ok = s_ok and not shelf.shelve(0)
 	shelf._stun = 0.0
 	s_ok = s_ok and shelf.shelve(2) and shelf.books == 1
+	# Drag the top book from the stack and drop it on its section
+	var target: int = shelf.correct_shelf()
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = shelf._stack_top_rect().get_center()
+	shelf._gui_input(press)
+	var move := InputEventMouseMotion.new()
+	move.position = shelf._section_rect(target).get_center()
+	shelf._gui_input(move)
+	var release := InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_LEFT
+	release.pressed = false
+	release.position = move.position
+	shelf._gui_input(release)
+	s_ok = s_ok and shelf.books == 2
+	var on_shelf: Array = shelf.shelf_books[target].map(func(b): return b[0])
+	var sorted := on_shelf.duplicate()
+	sorted.sort()
+	s_ok = s_ok and on_shelf == sorted
 	print("shelving: ", "ok" if s_ok else "FAIL")
 
 	ok = ok and f_ok and s_ok
