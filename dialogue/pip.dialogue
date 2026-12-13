@@ -1,0 +1,34 @@
+~ pip_start
+if Story.flag("crate_returned")
+	Pip: My hero. Find me at the Carnival, yeah? I'll play you something special.
+	=> END
+if Story.flag("crate_sold")
+	Pip: Somebody sold my records to Wax and Bass. My records! Who does that?
+	=> END
+if not Story.flag("pip_met")
+	do Story.set_flag("pip_met")
+	do Story.set_flag("knows_pip_crate")
+	Pip: Sorry. Bad morning. I left my record crate on the bus.
+	Pip: The driver says it's "somewhere." Very helpful.
+else
+	Pip: Any luck with my crate?
+=> pip_menu
+
+~ pip_menu
+- I found your crate. [if Story.flag("has_pip_crate") and not Story.flag("crate_sold") /]
+	do Story.set_flag("crate_returned")
+	do Money.earn(15, "Pip's thanks")
+	do Karma.change(3, "Returned Pip's records")
+	do Story.add_trust("pip", 2)
+	Pip: No way. NO way. Every record's here.
+	Pip: Take this. No, take it. You saved my set.
+	=> END
+- Where did you lose it?
+	Pip: Somewhere between the city and here. Driver dumps lost stuff at the laundromat, I think. Suds?
+	=> pip_menu
+- Who are you, anyway? [if not Story.flag("knows_pip_dj") /]
+	do Story.set_flag("knows_pip_dj")
+	Pip: Pip. I DJ. I'm playing the Carnival, if I still have anything to play.
+	=> pip_menu
+- Good luck.
+	=> END

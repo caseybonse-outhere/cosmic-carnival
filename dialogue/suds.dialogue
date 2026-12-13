@@ -1,0 +1,91 @@
+~ gus_start
+if not Story.flag("gus_met")
+	do Story.set_flag("gus_met")
+	Gus: Renovation's finally done. Washers on the left, dryers on the right.
+	Gus: Change machine's still broken. Don't ask.
+else
+	Gus: Need something?
+=> gus_menu
+
+~ gus_menu
+- Got any work? [if Jobs.can_work("folding") /]
+	Gus: Folding. Four bucks a basket, plus a buck a shirt. Don't mix the colors.
+	do Story.set_flag("gus_hired")
+	- Grab a basket.
+		Gus: Table's in the middle. Sleeves first, then fold it over.
+		do Jobs.request("folding")
+		=> END
+	- Maybe later.
+		Gus: Baskets aren't going anywhere.
+		=> gus_menu
+- Any more folding? [if Story.flag("gus_hired") and not Jobs.can_work("folding") /]
+	Gus: That's plenty for one day. Come back tomorrow.
+	=> gus_menu
+- Anything heavier? [if not Story.done_today("gus_help") /]
+	Gus: Detergent delivery's sitting out back. Twelve bucks if you haul it all in. Takes about an hour.
+	- I'm on it.
+		do Story.mark_today("gus_help")
+		do Clock.advance(1.0)
+		do Money.earn(12, "Hauled detergent")
+		do Karma.change(1, "Helped Gus")
+		Gus: Good back on you.
+	- Not right now.
+		Gus: It'll be there.
+	=> gus_menu
+- Iris says you have an overdue book. [if Story.flag("overdue_active") and not Story.flag("overdue_gus") /]
+	Gus: Overdue? I don't even... oh. The stain book.
+	Gus: I had it at the counter. If it's anywhere, it fell in the lost and found. Dig through it.
+	=> gus_menu
+- Got a lost and found?
+	Gus: Box on the counter. The bus driver dumps everything here. Help yourself if it's yours.
+	=> gus_menu
+- See you, Gus.
+	=> END
+
+~ lost_found
+You dig through the box. Mittens, one roller skate, about nine wallets.
+if Story.flag("knows_pip_crate") and not Story.flag("has_pip_crate")
+	Under a raincoat, a grey record crate covered in stickers. It says PIP on the side.
+	- Take the crate.
+		do Story.set_flag("has_pip_crate")
+		It's heavy with records.
+	- Leave it.
+		You put the raincoat back over it.
+	=> END
+if Story.flag("overdue_active") and not Story.flag("overdue_gus")
+	A library book, "Stain Removal for Professionals." The slip says GUS, stamped OVERDUE.
+	do Story.set_flag("overdue_gus")
+	You tuck it under your arm for Iris.
+	=> END
+Nothing in here you need.
+=> END
+
+~ tank_start
+if not Story.flag("tank_met")
+	do Story.set_flag("tank_met")
+	Tank: You here to stare, or here to fold?
+else
+	Tank: Yeah?
+=> tank_menu
+
+~ tank_menu
+- What are you waiting for? [if not Story.flag("knows_truck_quest") /]
+	Tank: My work clothes. I drive the gear truck for that Carnival everybody's whispering about.
+	Tank: Speakers, generator, water. Somebody's got to load it, and nobody ever shows up.
+	Tank: You've got arms. If you're around when it's time, come find me.
+	do Story.set_flag("knows_truck_quest")
+	=> tank_menu
+- Need a hand with anything? [if not Story.done_today("tank_help") /]
+	Tank: Carry these bags out to the truck. Five bucks. Half an hour, tops.
+	- Sure.
+		do Story.mark_today("tank_help")
+		do Clock.advance(0.5)
+		do Money.earn(5, "Helped Tank")
+		do Karma.change(1, "Helped Tank")
+		do Story.add_trust("tank", 1)
+		Tank: Not bad. Most people drop one.
+	- Not today.
+		Tank: Suit yourself.
+	=> tank_menu
+- Later, Tank.
+	=> END

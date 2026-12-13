@@ -36,4 +36,21 @@ func _run() -> void:
 	root.get_node("Clock").skip_to(9.0)
 	world.hud.toggle_phone()
 	await _shot("6_phone")
+	world.hud.toggle_phone()
+	root.get_node("Clock").skip_to(14.0)
+	world._changing = false
+	await world.go_to("suds", "door", true)
+	await _shot("7_suds")
+	world._changing = false
+	await world.go_to("library", "door", true)
+	await _shot("8_library")
+	for job in ["dishes", "folding", "shelving"]:
+		var game: Control = load("res://minigames/%s.gd" % job).new()
+		world.hud.root.add_child(game)
+		if job == "dishes":
+			await process_frame
+			game.rinse()
+			game.pump_soap()
+		await _shot("9_" + job)
+		game.queue_free()
 	quit()

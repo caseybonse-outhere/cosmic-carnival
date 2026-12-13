@@ -21,6 +21,13 @@ Officer Hale: Keep your nose clean.
 => hale_menu
 
 ~ hale_menu
+- Iris says you have an overdue book. [if Story.flag("overdue_active") and not Story.flag("overdue_hale") /]
+	Officer Hale: Ha. "Crowd Control for Small Towns." I've read it twice.
+	Officer Hale: Tell Iris I'm sorry. And thanks for running errands for her. Not many kids would.
+	do Story.set_flag("overdue_hale")
+	do Story.add_trust("hale", 1)
+	do Karma.change(1, "Returned Hale's book")
+	=> END
 - Nice day for a patrol.
 	Officer Hale: Every day's a nice day when nothing happens.
 	=> END

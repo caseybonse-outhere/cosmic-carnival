@@ -36,5 +36,16 @@ do Story.set_flag("juno_met")
 	- About 90
 		Juno: You're thinking hip-hop. Nope.
 	=> juno_menu
+- Want to buy a crate of records? [if Story.flag("has_pip_crate") and not Story.flag("crate_returned") and not Story.flag("crate_sold") /]
+	Juno: These have PIP written all over them. Literally.
+	Juno: ...Not my business. Twenty-five, cash.
+	- Sell them.
+		do Story.set_flag("crate_sold")
+		do Money.earn(25, "Sold a crate of records")
+		do Karma.change(-5, "Sold Pip's records")
+		Juno: Pleasure. I didn't see you.
+	- Never mind.
+		Juno: Good call, probably.
+	=> juno_menu
 - See you later.
 	=> END

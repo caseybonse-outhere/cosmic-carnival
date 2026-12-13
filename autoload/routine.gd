@@ -86,14 +86,15 @@ func clock_in() -> bool:
 	return true
 
 
-## Called by the dishes mini game when it ends. plates = plates cleaned.
-func finish_shift(plates: int) -> void:
+## Called by the dishes mini game when it ends.
+## Sparkling plates tip $1 each, spotty ones 50 cents.
+func finish_shift(sparkling: int, spotty: int = 0) -> void:
 	if current_shift.is_empty():
 		return
 	var s := current_shift
 	var hours: float = s["end"] - max(Clock.hour, s["start"])
 	var pay: int = Money.MIN_WAGE * int(ceil(max(hours, 1.0)))
-	var tips: int = plates / 2
+	var tips: int = sparkling + spotty / 2
 	Money.earn(pay, s["name"])
 	if tips > 0:
 		Money.earn(tips, "Tips")

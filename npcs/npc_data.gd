@@ -37,10 +37,33 @@ static func all() -> Array:
 			"schedule": _hale_patrol(),
 		},
 		{
-			"id": "gus", "name": "Gus", "dialogue": "res://dialogue/gus.dialogue",
+			"id": "gus", "name": "Gus", "dialogue": "res://dialogue/suds.dialogue",
 			"look": {"body": Color("9fd3ff"), "skin": Color("c68642"), "hair": Color("555555"), "legs": Color("6c584c")},
 			"schedule": [
-				{"from": 7.0, "to": 22.0, "area": "downtown", "spot": Vector3(5.2, 0, -11.5)},
+				{"from": 6.5, "to": 7.0, "area": "downtown", "spot": Vector3(5.2, 0, -11.5)},
+				{"from": 7.0, "to": 22.0, "area": "suds", "spot": Vector3(-0.8, 0, -2.6)},
+			],
+		},
+		{
+			"id": "tank", "name": "Tank", "dialogue": "res://dialogue/suds.dialogue",
+			"look": {"body": Color("6c757d"), "skin": Color("8d5524"), "hair": Color("1d1d1d"), "legs": Color("343a40"), "hat": Color("e76f51")},
+			"schedule": [
+				{"from": 13.0, "to": 16.0, "area": "suds", "spot": Vector3(3.6, 0, 1.2), "days": [1, 2, 3, 4]},
+			],
+		},
+		{
+			"id": "pip", "name": "Pip", "dialogue": "res://dialogue/pip.dialogue",
+			"look": {"body": Color("ff4fd8"), "skin": Color("f1c27d"), "hair": Color("3ef0ff"), "legs": Color("22223b")},
+			"schedule": [
+				{"from": 8.0, "to": 18.0, "area": "downtown", "spot": Vector3(6.8, 0, 7.8), "days": [1, 2, 3]},
+			],
+		},
+		{
+			"id": "iris", "name": "Iris", "dialogue": "res://dialogue/library.dialogue",
+			"look": {"body": Color("588157"), "skin": Color("e0ac69"), "hair": Color("c9ada7"), "legs": Color("3a5a40"), "hair_long": true},
+			"schedule": [
+				{"from": 8.5, "to": 9.0, "area": "downtown", "spot": Vector3(-6.0, 0, -21.0)},
+				{"from": 9.0, "to": 18.0, "area": "library", "spot": Vector3(-1.0, 0, -1.5)},
 			],
 		},
 		{

@@ -17,6 +17,7 @@ Money="*res://autoload/money.gd"
 Karma="*res://autoload/karma.gd"
 Story="*res://autoload/story.gd"
 Routine="*res://autoload/routine.gd"
+Jobs="*res://autoload/jobs.gd"
 SaveGame="*res://autoload/save_game.gd"
 
 [display]

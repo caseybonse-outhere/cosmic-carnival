@@ -28,6 +28,10 @@ static func build(area_id: String, root: Node3D, world) -> Dictionary:
 			return wax_and_bass(root, world)
 		"home":
 			return home(root, world)
+		"suds":
+			return suds(root, world)
+		"library":
+			return library(root, world)
 	push_error("Unknown area: " + area_id)
 	return {}
 
@@ -71,13 +75,13 @@ static func downtown(root: Node3D, world) -> Dictionary:
 	door(root, world, bean["outside"], "hours", "bean_there", "door", 6.5, 21.0)
 	var suds := Blocks.building(root, "SUDS", Vector3(11, 0, -8), Vector3(10, 5, 8),
 		Color("e3e9f0"), Color("3f72b0"), Color("9fd3ff"), "west")
-	door(root, world, suds["outside"], "locked", "", "", 0, 0, "Suds is being renovated. (Coming in a later update.)")
+	door(root, world, suds["outside"], "hours", "suds", "door", 7.0, 22.0)
 	var wax := Blocks.building(root, "WAX & BASS", Vector3(13, 0, -24), Vector3(8, 4, 6),
 		Color("3b2d52"), Color("7a48b0"), Color("ff4fd8"), "west")
 	door(root, world, wax["outside"], "hours", "wax_and_bass", "door", 10.0, 24.0)
 	var lib := Blocks.building(root, "LIBRARY", Vector3(-12, 0, -24), Vector3(10, 6, 8),
 		Color("b7a99a"), Color("6b705c"), Color("ffffff"), "east")
-	door(root, world, lib["outside"], "locked", "", "", 0, 0, "The library is closed for now. (Coming in a later update.)")
+	door(root, world, lib["outside"], "hours", "library", "door", 9.0, 18.0)
 
 	var home_info := Blocks.building(root, "HOME", Vector3(-12, 0, 16), Vector3(8, 4, 6),
 		Color("e9c46a"), Color("8d5a3b"), Color("ffffff"), "east")
@@ -138,6 +142,8 @@ static func downtown(root: Node3D, world) -> Dictionary:
 		"home": _spawn(home_info["outside"], home_info["yaw"]),
 		"bean_there": _spawn(bean["outside"], bean["yaw"]),
 		"wax_and_bass": _spawn(wax["outside"], wax["yaw"]),
+		"suds": _spawn(suds["outside"], suds["yaw"]),
+		"library": _spawn(lib["outside"], lib["yaw"]),
 	}
 
 
@@ -215,3 +221,65 @@ static func home(root: Node3D, world) -> Dictionary:
 	Blocks.box(root, Vector3(1.2, 0.9, 0.6), Vector3(2.6, 0.45, -2.4), Color("8d5a3b"))    # dresser
 	Blocks.label(root, "Moving fund jar", Vector3(2.6, 1.4, -2.4), Color("ffd166"), 32)
 	return {"door": _spawn(Vector3(0, 0, 1.6), PI)}
+
+
+static func suds(root: Node3D, world) -> Dictionary:
+	_room(root, 12, 9, Color("d9e2ec"), Color("e3e9f0"))
+	_exit_door(root, world, 9, "suds")
+	# Washers down the left wall, dryers down the right
+	for i in 4:
+		var z := -3.2 + i * 1.6
+		Blocks.box(root, Vector3(1.1, 1.1, 1.1), Vector3(-5.2, 0.55, z), Color("f8f9fa"))
+		Blocks.box(root, Vector3(0.05, 0.6, 0.6), Vector3(-4.62, 0.65, z), Color("4a6fa5"), false)
+		Blocks.box(root, Vector3(1.1, 1.1, 1.1), Vector3(5.2, 0.55, z), Color("cfd8e3"))
+		Blocks.box(root, Vector3(0.05, 0.6, 0.6), Vector3(4.62, 0.65, z), Color("2b2d42"), false)
+	Blocks.label(root, "WASH", Vector3(-5.2, 1.8, -0.8), Color("3f72b0"), 40)
+	Blocks.label(root, "DRY", Vector3(5.2, 1.8, -0.8), Color("3f72b0"), 40)
+	# Counter at the back, lost and found box on it
+	Blocks.box(root, Vector3(4.0, 1.1, 0.9), Vector3(0, 0.55, -3.4), Color("3f72b0"))
+	Blocks.box(root, Vector3(0.9, 0.5, 0.6), Vector3(1.4, 1.35, -3.4), Color("c8a165"))
+	Blocks.label(root, "LOST & FOUND", Vector3(1.4, 1.95, -3.3), Color("ffd166"), 28)
+	Interactable.make(root, Vector3(1.4, 1.0, -2.6), 1.0,
+		func() -> String: return "LOST & FOUND",
+		func() -> void: world.talk("res://dialogue/suds.dialogue", "lost_found"))
+	# Folding table in the middle
+	Blocks.box(root, Vector3(2.6, 0.9, 1.2), Vector3(0, 0.45, 0.6), Color("d8c3a5"))
+	for i in 3:
+		Blocks.box(root, Vector3(0.5, 0.12 + i * 0.06, 0.4), Vector3(-0.8 + i * 0.8, 0.96, 0.6), [Color("ff8fab"), Color("7ee8fa"), Color("b6ff4f")][i], false)
+	Interactable.make(root, Vector3(0, 1.0, 1.4), 1.0,
+		func() -> String:
+			if not Story.flag("gus_hired"):
+				return ""
+			return "FOLD LAUNDRY" if Jobs.can_work("folding") else "",
+		func() -> void: Jobs.request("folding"))
+	Blocks.label(root, "SUDS", Vector3(0, 2.8, -4.3), Color("3f72b0"), 56)
+	return {"door": _spawn(Vector3(0, 0, 3.1), PI)}
+
+
+static func library(root: Node3D, world) -> Dictionary:
+	_room(root, 14, 10, Color("8d6e63"), Color("d7ccc8"))
+	_exit_door(root, world, 10, "library")
+	# Shelves along the back and in two rows
+	for x in [-4.5, -1.5, 1.5, 4.5]:
+		Blocks.box(root, Vector3(2.4, 2.4, 0.5), Vector3(x, 1.2, -4.5), Color("6b4f3a"))
+	for z in [-2.0, 0.2]:
+		Blocks.box(root, Vector3(0.5, 1.8, 2.6), Vector3(-5.0, 0.9, z), Color("6b4f3a"))
+		Blocks.box(root, Vector3(0.5, 1.8, 2.6), Vector3(5.0, 0.9, z), Color("6b4f3a"))
+	# Front desk, returns cart and the public computer
+	Blocks.box(root, Vector3(3.2, 1.1, 0.9), Vector3(-1.0, 0.55, -0.6), Color("a1887f"))
+	Blocks.box(root, Vector3(1.0, 0.9, 0.6), Vector3(2.4, 0.45, -0.4), Color("90a4ae"))
+	Blocks.label(root, "RETURNS", Vector3(2.4, 1.4, -0.4), Color("ffffff"), 28)
+	Interactable.make(root, Vector3(2.4, 1.0, 0.4), 1.0,
+		func() -> String:
+			if not Story.flag("iris_hired"):
+				return ""
+			return "SHELVE BOOKS" if Jobs.can_work("shelving") else "",
+		func() -> void: Jobs.request("shelving"))
+	Blocks.box(root, Vector3(1.2, 0.8, 0.8), Vector3(3.6, 0.4, 2.4), Color("a1887f"))
+	Blocks.box(root, Vector3(0.7, 0.5, 0.1), Vector3(3.6, 1.1, 2.2), Color("2b2d42"))
+	Blocks.box(root, Vector3(0.6, 0.4, 0.02), Vector3(3.6, 1.1, 2.26), Color("7ee8fa"), false)
+	Interactable.make(root, Vector3(3.6, 1.0, 3.0), 1.0,
+		func() -> String: return "USE COMPUTER",
+		func() -> void: world.talk("res://dialogue/library.dialogue", "computer"))
+	Blocks.label(root, "WUBBLAND PUBLIC LIBRARY", Vector3(0, 2.9, -4.2), Color("fff3b0"), 44)
+	return {"door": _spawn(Vector3(0, 0, 3.6), PI)}

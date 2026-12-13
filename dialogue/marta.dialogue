@@ -29,5 +29,10 @@ else
 	do Story.set_flag("has_treat")
 	Marta: That cat eats better than I do.
 	=> marta_menu
+- Iris says you have an overdue book. [if Story.flag("overdue_active") and not Story.flag("overdue_marta") /]
+	Marta: Oh, the pie book! It's been propping up the register for a month.
+	do Story.set_flag("overdue_marta")
+	Marta: Tell Iris I'm sorry. And take a muffin for the road.
+	=> marta_menu
 - See you later.
 	=> END

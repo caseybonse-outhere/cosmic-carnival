@@ -1,0 +1,67 @@
+~ iris_start
+if not Story.flag("iris_met")
+	do Story.set_flag("iris_met")
+	Iris: Welcome to the Wubbland Public Library. We're open again, and I'm already drowning.
+else
+	Iris: Back again? Keep your voice down. Mostly.
+=> iris_menu
+
+~ iris_menu
+- Need any help? [if Jobs.can_work("shelving") /]
+	Iris: The returns cart is overflowing. Shelve by the author's last name.
+	Iris: Four dollars a cart, plus a dollar a book.
+	do Story.set_flag("iris_hired")
+	- I'll do a cart.
+		do Jobs.request("shelving")
+		=> END
+	- Maybe later.
+		Iris: The cart will be waiting. It always is.
+		=> iris_menu
+- Anything else I can do? [if not Story.flag("overdue_active") and not Story.flag("overdue_done") /]
+	Iris: Three books are weeks overdue, and I can't leave the desk to chase them.
+	Iris: Marta at Bean There. Gus at Suds. And... Officer Hale.
+	Iris: Bring all three back and I'll make it worth your while.
+	do Story.set_flag("overdue_active")
+	=> iris_menu
+- I've got your overdue books. [if Story.flag("overdue_active") and Story.flag("overdue_marta") and Story.flag("overdue_gus") and Story.flag("overdue_hale") /]
+	do Story.clear_flag("overdue_active")
+	do Story.set_flag("overdue_done")
+	do Money.earn(10, "Overdue books")
+	do Karma.change(3, "Ran down Iris's overdue books")
+	do Story.add_trust("iris", 2)
+	Iris: All three! Even Officer Hale's. I'm impressed.
+	Iris: Here's ten for your trouble. And your own library card. Use the computer any time.
+	do Story.set_flag("library_card")
+	=> iris_menu
+- How's the overdue hunt going? [if Story.flag("overdue_active") and not (Story.flag("overdue_marta") and Story.flag("overdue_gus") and Story.flag("overdue_hale")) /]
+	Iris: Still missing:
+	if not Story.flag("overdue_marta")
+		Iris: Marta's. Probably covered in flour.
+	if not Story.flag("overdue_gus")
+		Iris: Gus's. He swears he returned it.
+	if not Story.flag("overdue_hale")
+		Iris: Officer Hale's. Good luck with that one.
+	=> iris_menu
+- Bye, Iris.
+	=> END
+
+~ computer
+The old library computer hums and takes its time.
+- Search "Cosmic Carnival"
+	A fan forum. "Location TBA in the city. Wristbands only, no door sales."
+	Someone posted, "Is Ellis D. really on the lineup??"
+	do Story.set_flag("knows_ellis_d_name")
+	=> computer_more
+- Search "Ellis D." [if Story.flag("knows_ellis_d_name") or Story.flag("library_card") /]
+	Old flyers from Wubbland parties, years back. The old mill, the fairgrounds.
+	A photo caption reads "Ellis D. (Tim to his friends), Wubbland's own."
+	do Story.set_flag("knows_ellis_d")
+	=> computer_more
+- Log off.
+	=> END
+
+~ computer_more
+- Search something else.
+	=> computer
+- Log off.
+	=> END

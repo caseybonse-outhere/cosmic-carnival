@@ -136,6 +136,8 @@ func _ready() -> void:
 	Clock.alarm_rang.connect(func(label): toast("Alarm: " + label, Color("ffd166")))
 	Clock.alarms_full.connect(func(_h, _l): toast("Your phone holds 3 alarms. Clear one first."))
 	Routine.shift_started.connect(_on_shift_started)
+	Jobs.job_requested.connect(func(_id): _maybe_start_job())
+	Jobs.job_finished.connect(func(id, items, pay): toast("%s: %d done, earned $%d." % [Jobs.JOBS[id]["name"], items, pay], Color("b6ff4f")))
 	Routine.shift_missed.connect(func(s, misses): toast("You missed the %s. (%d of %d misses)" % [s["name"].to_lower(), misses, Routine.MISSES_TO_BE_FIRED], Color("ff6b6b")))
 	Routine.fired.connect(func(): toast("Marta has let you go. The moving fund will grow slower now.", Color("ff6b6b")))
 	Story.hale_answer_recorded.connect(_on_hale_answer)
@@ -143,7 +145,7 @@ func _ready() -> void:
 	var dm := Talk.dialogue_manager()
 	if dm:
 		dm.dialogue_started.connect(func(_r): _in_dialogue = true)
-		dm.dialogue_ended.connect(func(_r): _in_dialogue = false; _maybe_start_dishes())
+		dm.dialogue_ended.connect(func(_r): _in_dialogue = false; _maybe_start_dishes(); _maybe_start_job())
 	_on_cash_changed(Money.cash, 0, "")
 
 
@@ -324,17 +326,38 @@ func _maybe_start_dishes() -> void:
 	if not _pending_shift or _in_dialogue:
 		return
 	_pending_shift = false
+	await get_tree().process_frame   # let the world finish closing the conversation first
 	Clock.pause()
 	player.can_move = false
 	set_controls_visible(false)
 	var game := DishesScript.new()
 	game.shift_name = Routine.current_shift.get("name", "Shift")
 	root.add_child(game)
-	var plates: int = await game.finished
+	var result: Array = await game.finished
 	Clock.resume()
 	player.can_move = true
 	set_controls_visible(true)
-	Routine.finish_shift(plates)
+	Routine.finish_shift(result[0], result[1])
+
+
+# ------------------------------------------------------------------ side jobs
+func _maybe_start_job() -> void:
+	if Jobs.pending == "" or _in_dialogue or _pending_shift:
+		return
+	var id := Jobs.pending
+	Jobs.pending = ""
+	await get_tree().process_frame   # let the world finish closing the conversation first
+	Clock.pause()
+	player.can_move = false
+	set_controls_visible(false)
+	var game: Control = load(Jobs.JOBS[id]["script"]).new()
+	game.shift_name = Jobs.JOBS[id]["name"]
+	root.add_child(game)
+	var result: Array = await game.finished
+	Clock.resume()
+	player.can_move = true
+	set_controls_visible(true)
+	Jobs.finish(id, result[0])
 
 
 # ------------------------------------------------------------------ screens
